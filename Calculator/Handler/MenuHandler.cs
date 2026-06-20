@@ -12,7 +12,7 @@ public class MenuHandler
         while (true)
         {
             System.Console.WriteLine($"1. Addition \n2. Subtraction \n3. Multiplication \n4. Division \n5. Exit");
-            double choice = inputHandler.GetInput("Enter your choice: ", InputTypeEnum.Menu);
+            double choice = inputHandler.GetInput("Enter your choice: ");
             if (choice == 5)
             {
                 break;
@@ -22,8 +22,8 @@ public class MenuHandler
                 System.Console.WriteLine("Please enter a number between 1 and 5.");
                 continue;
             }
-            double number1 = inputHandler.GetInput("Enter the first number: ", InputTypeEnum.Number);
-            double number2 = inputHandler.GetInput("Enter the second number: ", InputTypeEnum.Number);
+            double number1 = inputHandler.GetInput("Enter the first number: ");
+            double number2 = inputHandler.GetInput("Enter the second number: ");
             Operation op = (Operation)(choice - 1);
             double result = 0;
             switch (op)

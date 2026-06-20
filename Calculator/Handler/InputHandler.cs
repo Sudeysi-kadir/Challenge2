@@ -4,7 +4,7 @@ namespace Calculator.Console.Input;
 
 public class InputHandler
 {
-    public double GetInput(string message, InputTypeEnum inputType)
+    public double GetInput(string message)
     {
         while (true)
         {
@@ -15,24 +15,12 @@ public class InputHandler
                 System.Console.WriteLine("Input cannot be empty.");
                 continue;
             }
-            if (inputType == InputTypeEnum.Menu)
+            if (!double.TryParse(input, out double number))
             {
-                if (!int.TryParse(input, out int choice))
-                {
-                    System.Console.WriteLine("Please enter a valid choice.");
-                    continue;
-                }
-                return choice;
+                System.Console.WriteLine("Please enter a number");
+                continue;
             }
-            else if (inputType == InputTypeEnum.Number)
-            {
-                if (!double.TryParse(input, out double number))
-                {
-                    System.Console.WriteLine("Please enter a number");
-                    continue;
-                }
-                return number;
-            }
+            return number;
         }
     }
 }
